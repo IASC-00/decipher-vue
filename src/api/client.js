@@ -1,5 +1,7 @@
+const BASE = import.meta.env.VITE_API_BASE || ''
+
 async function apiFetch(path, options = {}) {
-  const res = await fetch(path, {
+  const res = await fetch(`${BASE}${path}`, {
     headers: { 'Content-Type': 'application/json', ...options.headers },
     ...options,
   })
